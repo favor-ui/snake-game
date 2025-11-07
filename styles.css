@@ -1,0 +1,163 @@
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: system-ui;
+  background: #111;
+  color: #eee;
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+canvas {
+  background: #0b0b0b;
+  image-rendering: pixelated;
+  border: 6px solid #444;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #222;
+  color: #eee;
+  cursor: pointer;
+}
+
+.info {
+  font-size: 14px;
+}
+
+.game {
+  border: 2px solid #333;
+  padding: 16px;
+  border-radius: 10px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-progress {
+  width: 400px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-progress .info {
+  min-width: 80px;
+}
+
+.progress-bar {
+  flex-grow: 1;
+  height: 8px;
+  background: #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #2f8;
+  transition: width 0.3s;
+}
+
+.levels-tab {
+  width: 400px;
+  margin-bottom: 15px;
+  background: #222;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.level-buttons-scroll {
+  overflow-x: auto;
+  margin-bottom: 8px;
+}
+
+.level-buttons {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 5px;
+}
+
+.level-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #333;
+  color: #eee;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.level-btn.active {
+  background: #2f8;
+  color: #111;
+}
+
+.level-btn.locked {
+  background: #444;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.level-btn.completed {
+  background: #2f8;
+  color: #111;
+}
+
+.level-btn.completed::after {
+  content: " ✓";
+}
+
+.level-info {
+  text-align: right;
+  font-size: 14px;
+  color: #888;
+}
+
+.direction-controls {
+  margin: 15px auto;
+  width: fit-content;
+  display: none;
+}
+
+.dir-btn {
+  background: #333;
+  border: 2px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .direction-controls {
+    display: block;
+  }
+  
+  .levels-tab,
+  .level-progress {
+    width: 100%;
+    max-width: 400px;
+  }
+}

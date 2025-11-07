@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A modern Snake game with multiple levels, power-ups, and progressive difficulty">
+    <title>Snake Game - Classic Arcade Fun</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="game">
+      <h1>Snake Game</h1>
+
+      <!-- Levels tab with improved accessibility -->
+      <div class="levels-tab" role="navigation" aria-label="Game levels">
+        <div class="level-buttons-scroll">
+          <div class="level-buttons" role="menu">
+            <button class="level-btn active" data-level="1" role="menuitem" aria-label="Level 1">Level 1</button>
+            <button class="level-btn locked" data-level="2" role="menuitem" aria-label="Level 2 - Locked">Level 2 🔒</button>
+            <button class="level-btn locked" data-level="3" role="menuitem" aria-label="Level 3 - Locked">Level 3 🔒</button>
+            <button class="level-btn locked" data-level="4" role="menuitem" aria-label="Level 4 - Locked">Level 4 🔒</button>
+            <button class="level-btn locked" data-level="5" role="menuitem" aria-label="Level 5 - Locked">Level 5 🔒</button>
+            <button class="level-btn locked" data-level="6" role="menuitem" aria-label="Level 6 - Locked">Level 6 🔒</button>
+            <button class="level-btn locked" data-level="7" role="menuitem" aria-label="Level 7 - Locked">Level 7 🔒</button>
+            <button class="level-btn locked" data-level="8" role="menuitem" aria-label="Level 8 - Locked">Level 8 🔒</button>
+            <button class="level-btn locked" data-level="9" role="menuitem" aria-label="Level 9 - Locked">Level 9 🔒</button>
+            <button class="level-btn locked" data-level="10" role="menuitem" aria-label="Level 10 - Locked">Level 10 🔒</button>
+          </div>
+        </div>
+        <div class="level-info">
+          <span id="best-score" aria-live="polite">Best: 0</span>
+        </div>
+      </div>
+
+      <!-- Level progress with better semantics -->
+      <div class="level-progress" role="status" aria-live="polite">
+        <div class="info">Level: <span id="current-level">1</span></div>
+        <div class="progress-bar" aria-label="Level progress">
+          <div class="progress-fill" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+      </div>
+
+      <!-- Game canvas with proper labeling -->
+      <canvas 
+        id="board" 
+        width="400" 
+        height="400"
+        aria-label="Snake game board"
+        role="img"
+      >
+        <p>Your browser does not support the canvas element. Please try using a modern browser.</p>
+      </canvas>
+
+      <!-- Game controls with better accessibility -->
+      <div class="controls" role="toolbar" aria-label="Game controls">
+        <button id="start" aria-label="Start game">Start</button>
+        <button id="pause" aria-label="Pause game">Pause</button>
+        <button id="reset" aria-label="Reset game">Reset</button>
+        <div class="info">Score: <span id="score" aria-live="polite">0</span></div>
+      </div>
+
+      <!-- Hidden game stats for power-ups (will be shown by JavaScript) -->
+      <div class="game-stats" aria-live="polite" hidden>
+        <div class="stats-row">
+          <div>Power-ups: <span id="active-power-ups">None</span></div>
+          <div>Multiplier: <span id="score-multiplier">1x</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load the game script -->
+    <script src="game.js"></script>
+    
+    <!-- Fallback for non-JS users -->
+    <noscript>
+      <style>
+        .game { display: none; }
+        body::before {
+          content: "This game requires JavaScript to play. Please enable JavaScript in your browser.";
+          display: block;
+          text-align: center;
+          padding: 20px;
+          background: #333;
+          color: #fff;
+          margin: 20px;
+          border-radius: 8px;
+        }
+      </style>
+    </noscript>
+  </body>
+</html>
